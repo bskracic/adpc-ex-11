@@ -1,0 +1,36 @@
+@baseUrl = http://localhost:5216
+
+### Upload a text file
+POST {{baseUrl}}/files
+Content-Type: multipart/form-data; boundary=task2boundary
+
+--task2boundary
+Content-Disposition: form-data; name="file"; filename="sample.txt"
+Content-Type: text/plain
+
+Task 2 sample file
+--task2boundary--
+
+###
+
+POST {{baseUrl}}/files
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="red_room.png"
+Content-Type: image/png
+
+< ./red_room.png
+--boundary--
+
+###
+
+@fileId = replace-with-id
+
+### Get metadata
+GET {{baseUrl}}/files/{{fileId}}/metadata
+
+### Download
+GET {{baseUrl}}/files/{{fileId}}
+
+

@@ -1,0 +1,18 @@
+@baseUrl = http://localhost:5152
+
+### Upload image
+POST {{baseUrl}}/files
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="red_room.png"
+Content-Type: image/png
+
+< ./red_room.png
+--boundary--
+
+### Download file
+@fileId = replace-with-id
+
+GET {{baseUrl}}/files/{{fileId}}
+Accept: application/octet-stream
